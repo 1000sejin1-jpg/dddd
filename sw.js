@@ -4,7 +4,7 @@
    - 알림 표시/클릭 처리 (Android Chrome) */
 'use strict';
 
-var CACHE = 'myday-shell-v1';
+var CACHE = 'myday-shell-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -62,11 +62,11 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then(function (hit) {
+      caches.match('./index.html', { ignoreSearch: true }).then(function (hit) {
         return (
           hit ||
           fetch(req).catch(function () {
-            return caches.match('./');
+            return caches.match('./', { ignoreSearch: true });
           })
         );
       })
@@ -75,7 +75,7 @@ self.addEventListener('fetch', function (event) {
   }
 
   event.respondWith(
-    caches.match(req).then(function (hit) {
+    caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var network = fetch(req)
         .then(function (res) {
           if (res && res.ok && res.type === 'basic') {
