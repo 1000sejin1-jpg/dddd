@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="나의 하루">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b7bff"/>
+      <stop offset="1" stop-color="#1f4fd0"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd66b"/>
+      <stop offset="1" stop-color="#ffb02e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="318" cy="196" r="74" fill="url(#sun)"/>
+  <g fill="#ffffff" opacity="0.96">
+    <path d="M150 352c-33 0-60-27-60-60s27-60 60-60c8 0 16 1 23 4 12-30 41-51 75-51 42 0 76 32 80 72 30 2 54 27 54 58 0 32-26 58-58 58H150z"/>
+  </g>
+  <g fill="#ffffff" opacity="0.55">
+    <circle cx="168" cy="238" r="9"/>
+    <circle cx="132" cy="266" r="7"/>
+    <circle cx="198" cy="262" r="6"/>
+  </g>
+</svg>

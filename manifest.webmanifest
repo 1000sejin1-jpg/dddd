@@ -1,0 +1,30 @@
+{
+  "name": "나의 하루 — 날씨·뉴스·지원사업",
+  "short_name": "나의 하루",
+  "description": "인덕원의 날씨와 미세먼지, 주요 뉴스, 정부지원사업을 한 화면에서 확인하는 개인 대시보드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f4f6f9",
+  "theme_color": "#f4f6f9",
+  "categories": ["weather", "news", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
