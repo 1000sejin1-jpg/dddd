@@ -1996,9 +1996,14 @@
     if (tabbar) {
       tabbar.addEventListener('click', function (e) {
         var t = e.target;
-        while (t && t !== tabbar && !t.getAttribute) t = t.parentNode;
-        if (!t || t === tabbar) return;
-        var name = t.getAttribute('data-tab');
+        var name = null;
+        while (t && t !== tabbar) {
+          if (t.getAttribute) {
+            name = t.getAttribute('data-tab');
+            if (name) break;
+          }
+          t = t.parentNode;
+        }
         if (name) switchTab(name);
       });
     }
