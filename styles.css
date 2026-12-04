@@ -1090,6 +1090,11 @@ a {
   transform: translateY(-1px);
 }
 
+/* 탭 내부 아이콘/라벨은 클릭 대상을 가로채지 않는다(버튼이 이벤트를 받도록) */
+.tab-btn > span {
+  pointer-events: none;
+}
+
 /* ---------- 토스트 ---------- */
 .toast {
   position: fixed;

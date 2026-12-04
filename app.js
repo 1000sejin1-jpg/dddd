@@ -1997,12 +1997,17 @@
       tabbar.addEventListener('click', function (e) {
         var t = e.target;
         var name = null;
-        while (t && t !== tabbar) {
-          if (t.getAttribute) {
-            name = t.getAttribute('data-tab');
-            if (name) break;
+        if (t && typeof t.closest === 'function') {
+          var hit = t.closest('[data-tab]');
+          if (hit) name = hit.getAttribute('data-tab');
+        } else {
+          while (t && t !== tabbar) {
+            if (t.getAttribute) {
+              name = t.getAttribute('data-tab');
+              if (name) break;
+            }
+            t = t.parentNode;
           }
-          t = t.parentNode;
         }
         if (name) switchTab(name);
       });
