@@ -479,7 +479,7 @@
       source: 'open-meteo',
       sourceLabel: 'Open-Meteo',
       place: PLACE.name,
-      updated: (fc && fc.current && fc.current.time) || '',
+      updated: String(cur.time || '').slice(11, 16),
       now: {
         temp: toNum(cur.temperature_2m),
         feels: toNum(cur.apparent_temperature),
@@ -716,7 +716,7 @@
       source: 'kma',
       sourceLabel: '기상청 단기예보' + (dust ? ' · 에어코리아' : ''),
       place: PLACE.name,
-      updated: cur.time.slice(0, 2) + ':' + cur.time.slice(2, 4) + ' 발표',
+      updated: String(cur.time).slice(11, 16) + ' 예보',
       now: {
         temp: toNum(cur.cats.TMP),
         feels: null,
@@ -1349,9 +1349,14 @@
     state.chatBusy = true;
     renderChat();
 
-    var history = state.chat.slice(-10).map(function (m) {
-      return { role: m.role, content: m.content };
-    });
+    var history = state.chat
+      .filter(function (m) {
+        return m.role === 'user' || m.role === 'assistant';
+      })
+      .slice(-10)
+      .map(function (m) {
+        return { role: m.role, content: m.content };
+      });
     var body = {
       model: state.settings.model || 'gpt-4o-mini',
       messages: [{ role: 'system', content: systemPrompt() }].concat(history),
@@ -1389,6 +1394,7 @@
       })
       .then(function (answer) {
         state.chat.push({ role: 'assistant', content: answer || '(빈 응답)' });
+        if (state.chat.length > 40) state.chat = state.chat.slice(-40);
         state.chatBusy = false;
         renderChat();
       })
