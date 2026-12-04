@@ -1,10 +1,10 @@
 /* 나의 하루 Service Worker
-   - 앱 껍데기(7개 정적 파일)는 캐시 우선, 백그라운드에서 갱신
+   - 같은 출처의 파일은 네트워크 우선(온라인이면 항상 최신, 오프라인이면 캐시)
    - 외부 API 요청은 캐시하지 않고 그대로 통과
    - 알림 표시/클릭 처리 (Android Chrome) */
 'use strict';
 
-var CACHE = 'myday-shell-v2';
+var CACHE = 'myday-shell-v3';
 var ASSETS = [
   './',
   './index.html',
@@ -19,12 +19,16 @@ self.addEventListener('install', function (event) {
     caches
       .open(CACHE)
       .then(function (cache) {
-        return cache.addAll(ASSETS);
+        var opts = { cache: 'reload' };
+        return Promise.all(
+          ASSETS.map(function (url) {
+            return cache.add(new Request(url, opts)).catch(function () {
+              return null;
+            });
+          })
+        );
       })
       .then(function () {
-        return self.skipWaiting();
-      })
-      .catch(function () {
         return self.skipWaiting();
       })
   );
@@ -62,35 +66,27 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html', { ignoreSearch: true }).then(function (hit) {
-        return (
-          hit ||
-          fetch(req).catch(function () {
-            return caches.match('./', { ignoreSearch: true });
-          })
-        );
+      fetch(req).catch(function () {
+        return caches.match('./index.html', { ignoreSearch: true });
       })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      var network = fetch(req)
-        .then(function (res) {
-          if (res && res.ok && res.type === 'basic') {
-            var copy = res.clone();
-            caches.open(CACHE).then(function (cache) {
-              cache.put(req, copy);
-            });
-          }
-          return res;
-        })
-        .catch(function () {
-          return hit;
-        });
-      return hit || network;
-    })
+    fetch(req)
+      .then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) {
+            cache.put(req, copy);
+          });
+        }
+        return res;
+      })
+      .catch(function () {
+        return caches.match(req, { ignoreSearch: true });
+      })
   );
 });
 
